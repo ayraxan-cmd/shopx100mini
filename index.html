@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Shopx 100mini</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f4fff4;color:#123}
+header{background:#0a8f3d;color:#fff;padding:18px;text-align:center}
+nav{display:flex;gap:10px;justify-content:center;padding:10px;background:#e8ffe8;flex-wrap:wrap}
+nav a{padding:10px 14px;background:#0a8f3d;color:#fff;text-decoration:none;border-radius:8px}
+.hero{padding:40px 20px;text-align:center}
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:20px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.cta{display:inline-block;padding:12px 18px;background:#0a8f3d;color:#fff;border-radius:10px;text-decoration:none}
+footer{text-align:center;padding:20px;background:#0a8f3d;color:#fff;margin-top:20px}
+.small{opacity:.8;font-size:14px}
+</style>
+</head>
+<body>
+<div style='background:#063;padding:8px;color:#fff;text-align:center'>Full Version Demo • Admin • Withdraw • Referral • Tasks</div>
+<header>
+<h1>Shopx 100mini</h1>
+<p>Earn Smart • Refer Friends • Withdraw Fast</p>
+</header>
+<nav>
+<a href="#login">Login</a>
+<a href="#register">Register</a>
+<a href="#features">Features</a>
+<a href="#withdraw">Withdraw</a>
+</nav>
+<section class="hero">
+<h2>বাংলা + English Earning Platform</h2>
+<p>Account activation fee 100৳ | Referral Bonus 20৳ | Min Withdraw 200৳</p>
+<a class="cta" href="#register">Start Now</a>
+</section>
+<section id="features" class="cardgrid">
+<div class="card"><h3>Daily Bonus</h3><p>প্রতিদিন Bonus Claim করুন।</p></div>
+<div class="card"><h3>Spin Wheel</h3><p>Spin করে reward জিতুন।</p></div>
+<div class="card"><h3>Ads Income</h3><p>Ads দেখে আয় করুন।</p></div>
+<div class="card"><h3>Tasks</h3><p>Task complete করে earn করুন।</p></div>
+<div class="card"><h3>Referral</h3><p>প্রতি Refer এ 20৳।</p></div>
+<div class="card"><h3>Withdraw</h3><p>Bkash / Nagad / Rocket.</p></div>
+</section>
+<section class="cardgrid">
+<div class="card"><h3>User Dashboard</h3><p id='dash'>Balance: 0৳</p></div>
+<div class="card"><h3>Referral Link</h3><p>shopx100mini.site/?ref=user</p></div>
+<div class="card"><h3>Withdraw Request</h3><button onclick='withdraw()'>Request 200৳</button></div>
+<div class="card"><h3>Admin Panel</h3><button onclick='admin()'>Open Admin</button></div>
+<div class="card"><h3>Task Reward</h3><button onclick='task()'>Complete Task +10৳</button></div>
+<div class="card"><h3>Spin Reward</h3><button onclick='spin()'>Spin</button></div>
+<div class="card" id="login"><h3>Login</h3><p>Number / Email দিয়ে লগইন</p></div>
+<div class="card" id="register"><h3>Register</h3><p>নতুন Account খুলে Activate করুন</p></div>
+<div class="card" id="withdraw"><h3>Withdraw Rules</h3><p>Minimum 200৳</p></div>
+</section>
+<footer>
+<p>© 2026 Shopx 100mini</p>
+<p class="small">Original starter website created for deployment.</p>
+</footer>
+<script>
+let users = JSON.parse(localStorage.getItem('sx_users')||'[]');
+function save(){localStorage.setItem('sx_users',JSON.stringify(users));}
+function reg(){const n=prompt('Enter name');const e=prompt('Enter email or number');if(!e)return;users.push({name:n||'User',id:e,balance:0,active:false});save();alert('Registered successfully');render();}
+function login(){const e=prompt('Enter email or number');const u=users.find(x=>x.id===e);if(!u){alert('User not found');return;}let msg='Welcome '+u.name+'
+Balance: '+u.balance+'৳';if(!u.active){if(confirm('Activate account for 100৳ ?')){u.active=true;save();msg+='
+Account Activated';}}else{u.balance+=20;save();msg+='
+Daily login bonus +20৳';}alert(msg);render();}
+function render(){document.getElementById('stats').innerText='Users: '+users.length;let u=users[users.length-1];if(u)document.getElementById('dash').innerText='Balance: '+u.balance+'৳';}
+function withdraw(){let u=users[users.length-1];if(!u)return alert('Login first');if(u.balance>=200){u.balance-=200;alert('Withdraw requested');}else alert('Minimum 200৳ needed');save();render();}
+function task(){let u=users[users.length-1];if(!u)return alert('Login first');u.balance+=10;save();render();alert('+10৳ added');}
+function spin(){let u=users[users.length-1];if(!u)return alert('Login first');let r=Math.floor(Math.random()*50)+1;u.balance+=r;save();render();alert('Won '+r+'৳');}
+function admin(){alert('Admin Panel
+Users: '+users.length+'
+Total demo controls active');}
+window.onload=()=>{document.querySelector('a[href="#login"]').onclick=login;document.querySelector('a[href="#register"]').onclick=reg;const d=document.createElement('div');d.id='stats';d.style.textAlign='center';d.style.padding='10px';document.body.insertBefore(d,document.querySelector('footer'));render();};
+</script>
+</body>
+</body>
+</html>
